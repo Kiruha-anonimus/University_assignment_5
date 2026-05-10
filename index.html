@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчёт: Задание 5 - Авторизация и редактирование | u82360</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ffffff;
+            font-family: 'Courier New', 'Segoe UI', monospace;
+            padding: 40px 20px;
+            color: #1e1e1e;
+        }
+
+        .report-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            border: 2px solid #000;
+            box-shadow: 12px 12px 0 rgba(0,0,0,0.05);
+        }
+
+        .report-header {
+            border-bottom: 3px solid #000;
+            padding: 30px;
+            background: #fafafa;
+        }
+
+        .report-header h1 {
+            font-size: 28px;
+            letter-spacing: -1px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .report-header p {
+            margin-top: 12px;
+            color: #333;
+            font-size: 16px;
+            border-left: 4px solid #000;
+            padding-left: 16px;
+        }
+
+        .login-badge {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 6px 14px;
+            font-family: monospace;
+            font-size: 18px;
+            margin-top: 16px;
+            letter-spacing: 1px;
+        }
+
+        .task-badge {
+            display: inline-block;
+            background: #444;
+            color: #fff;
+            padding: 4px 12px;
+            font-size: 14px;
+            margin-left: 12px;
+            font-family: monospace;
+        }
+
+        .steps-list {
+            padding: 20px 30px 40px;
+        }
+
+        .step-item {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .step-number {
+            font-size: 22px;
+            font-weight: 800;
+            background: #000;
+            color: #fff;
+            display: inline-block;
+            width: 48px;
+            height: 48px;
+            text-align: center;
+            line-height: 48px;
+            margin-bottom: 20px;
+            font-family: monospace;
+        }
+
+        .step-desc {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            background: #f4f4f4;
+            padding: 12px 16px;
+            border-left: 6px solid #000;
+        }
+
+        .screenshot-box {
+            margin: 16px 0 8px;
+            background: #fefefe;
+            border: 1px solid #aaa;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .screenshot-box img {
+            max-width: 100%;
+            border: 1px solid #ddd;
+            background: #fff;
+            box-shadow: 4px 4px 0 rgba(0,0,0,0.05);
+        }
+
+        .file-name {
+            margin-top: 12px;
+            font-family: monospace;
+            font-size: 14px;
+            background: #eaeaea;
+            display: inline-block;
+            padding: 4px 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .step-comment {
+            margin-top: 12px;
+            font-style: normal;
+            color: #2c2c2c;
+            font-size: 15px;
+            background: #fffae6;
+            padding: 8px 12px;
+            border-left: 3px solid #000;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            border-top: 2px solid #000;
+            padding: 24px 30px;
+            background: #faf9f8;
+            font-size: 14px;
+            text-align: center;
+            font-family: monospace;
+        }
+
+        .file-list {
+            background: #f4f4f4;
+            padding: 12px;
+            margin-top: 8px;
+            font-family: monospace;
+            font-size: 13px;
+            border: 1px solid #ccc;
+        }
+
+        @media (max-width: 750px) {
+            .steps-list {
+                padding: 10px 16px;
+            }
+            .step-number {
+                width: 36px;
+                height: 36px;
+                line-height: 36px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="report-container">
+    <div class="report-header">
+        <h1>ОТЧЁТ ПО ЗАДАНИЮ 5</h1>
+        <p>Авторизация (логин/пароль), редактирование ранее отправленных данных.<br>
+        Генерация логина и пароля при первой отправке, хеширование пароля в БД, сессии.</p>
+        <div class="login-badge">Сделал: Копылов Кирилл</div>
+    </div>
+
+    <div class="steps-list">
+
+        <!-- 1 -->
+        <div class="step-item">
+            <div class="step-number">1</div>
+            <div class="step-desc">Подключение к серверу через SSH (PuTTY)</div>
+            <div class="screenshot-box">
+                <img src="1.png" alt="скриншот 1 - вход по ssh" onerror="this.src='https://placehold.co/800x400?text=1.png'">
+                <div class="file-name">1.png</div>
+            </div>
+            <div class="step-comment">✓ Вход под пользователем u82360, подготовка к созданию папки zadanie5 и редактированию файлов.</div>
+        </div>
+
+        <!-- 2 -->
+        <div class="step-item">
+            <div class="step-number">2</div>
+            <div class="step-desc">Изменение структуры базы данных (ALTER TABLE)</div>
+            <div class="screenshot-box">
+                <img src="2.png" alt="скриншот 2 - изменение БД">
+                <div class="file-name">2.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Что изменено:</strong><br>
+                • Добавлена колонка <code>login VARCHAR(50) UNIQUE</code> — для хранения уникального логина пользователя<br>
+                • Добавлена колонка <code>password_hash VARCHAR(255)</code> — для хранения хеша пароля (никогда не храним пароль в открытом виде!)<br>
+                • Добавлена колонка <code>is_edited TINYINT(1) DEFAULT 0</code> — флаг, была ли анкета отредактирована<br><br>
+                <strong>Зачем:</strong> Чтобы привязать анкету к конкретному пользователю и дать ему возможность редактировать свои данные после авторизации.
+            </div>
+        </div>
+
+        <!-- 3 -->
+        <div class="step-item">
+            <div class="step-number">3</div>
+            <div class="step-desc">Создание и настройка PHP-файлов</div>
+            <div class="screenshot-box">
+                <img src="3.png" alt="скриншот 3 - файлы и права">
+                <div class="file-name">3.png</div>
+            </div>
+            <div class="step-comment">
+                <strong>Какие файлы и зачем:</strong>
+                <div class="file-list">
+                    • <strong>index.php</strong> — главная форма анкеты. Если пользователь авторизован — подставляет его данные из БД<br>
+                    • <strong>save.php</strong> — обработчик формы. При первой отправке генерирует логин/пароль, при редактировании — обновляет данные<br>
+                    • <strong>login.php</strong> — форма входа (логин + пароль)<br>
+                    • <strong>auth.php</strong> — проверяет логин/пароль, запускает сессию<br>
+                    • <strong>edit.php</strong> — страница редактирования (перенаправляет на index.php с авторизацией)<br>
+                    • <strong>logout.php</strong> — завершает сессию и разлогинивает пользователя<br>
+                </div>
+                Установлены права <strong>chmod 644</strong> — веб-сервер может читать и выполнять PHP-файлы.
+            </div>
+        </div>
+
+        <!-- 4 -->
+        <div class="step-item">
+            <div class="step-number">4</div>
+            <div class="step-desc">Проверка: форма выдаёт логин и пароль после первой отправки</div>
+            <div class="screenshot-box">
+                <img src="4.png" alt="скриншот 4 - генерация логина и пароля">
+                <div class="file-name">4.png</div>
+            </div>
+            <div class="step-comment">
+                ✓ После заполнения и отправки формы появляется зелёное сообщение с <strong>логином и паролем</strong>.<br>
+                • Логин генерируется на основе ФИО (транслитерация + случайное число)<br>
+                • Пароль — случайная строка из 10 символов<br>
+                • В БД сохраняется только хеш пароля (password_hash)
+            </div>
+        </div>
+
+        <!-- 5 -->
+        <div class="step-item">
+            <div class="step-number">5</div>
+            <div class="step-desc">Проверка: авторизация работает, данные можно редактировать</div>
+            <div class="screenshot-box">
+                <img src="5.png" alt="скриншот 5 - авторизация">
+                <div class="file-name">5.png</div>
+            </div>
+            <div class="step-comment">
+                ✓ Пользователь заходит в <strong>login.php</strong>, вводит логин и пароль.<br>
+                • auth.php проверяет хеш пароля через <code>password_verify()</code><br>
+                • При успехе — запускается сессия (<code>$_SESSION['user_id']</code>)<br>
+                • Пользователь перенаправляется на <code>index.php</code>, где видит уже заполненную форму со своими данными<br>
+                • Может отредактировать и сохранить — данные обновляются в БД (а не создаётся новая запись)
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+        Реализовано: генерация логина/пароля при первой отправке, хеширование пароля (password_hash),
+        сессии для авторизации, редактирование ранее отправленных данных, обновление БД через UPDATE.
+    </div>
+</div>
+</body>
+</html>
